@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Islamic Daily Routine Tracker</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+/* HEADER */
+.header{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.1);
+padding:35px;
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+margin-bottom:25px;
+text-align:center;
+}
+
+.header h1{
+font-size:42px;
+}
+
+.header p{
+color:#cbd5e1;
+margin-top:8px;
+}
+
+/* MAIN GRID */
+.container{
+max-width:1500px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+gap:22px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:30px;
+padding:22px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+transition:.3s;
+overflow:hidden;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* TOP COLOR LINE */
+.card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:6px;
+background:linear-gradient(90deg,#22c55e,#3b82f6,#a855f7);
+}
+
+/* TITLE */
+.card h2{
+font-size:22px;
+margin-bottom:15px;
+}
+
+/* LIST */
+ul{
+list-style:none;
+}
+
+li{
+display:flex;
+align-items:center;
+gap:10px;
+margin:8px 0;
+color:#e2e8f0;
+}
+
+/* CHECKBOX */
+input[type="checkbox"]{
+transform:scale(1.2);
+accent-color:#22c55e;
+}
+
+/* DETAILS */
+details{
+background:rgba(255,255,255,.06);
+padding:12px;
+border-radius:15px;
+margin-top:10px;
+}
+
+summary{
+cursor:pointer;
+font-weight:bold;
+color:#60a5fa;
+}
+
+/* PROPHET GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:10px;
+}
+
+.subcard{
+background:rgba(255,255,255,.06);
+padding:15px;
+border-radius:18px;
+}
+
+/* LINKS */
+a{
+color:#4ade80;
+text-decoration:none;
+display:block;
+margin-top:5px;
+}
+
+/* TEXTAREA */
+textarea{
+width:100%;
+height:150px;
+border:none;
+border-radius:18px;
+padding:15px;
+background:rgba(255,255,255,.08);
+color:white;
+outline:none;
+}
+
+/* PROGRESS */
+.progress-container{
+height:18px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#22c55e,#14b8a6);
+transition:.5s;
+}
+
+/* BUTTON */
+button{
+margin-top:12px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:15px;
+background:#2563eb;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🌙 Islamic Daily Routine Tracker</h1>
+<p>Chennai Schedule • Quran • Hadith • Dhikr • Deen Dashboard</p>
+</div>
+
+<div class="container">
+
+<!-- FAJR -->
+<div class="card">
+<h2>🌌 Fajr Routine</h2>
+<ul>
+<li><input type="checkbox">Wake up dua</li>
+<li><input type="checkbox">Tahajjud</li>
+<li><input type="checkbox">Fajr prayer</li>
+<li><input type="checkbox">Morning dhikr</li>
+</ul>
+</div>
+
+<!-- MORNING -->
+<div class="card">
+<h2>🌅 Morning Work</h2>
+<ul>
+<li><input type="checkbox">Quran reading</li>
+<li><input type="checkbox">Study / Work</li>
+<li><input type="checkbox">Avoid distractions</li>
+</ul>
+</div>
+
+<!-- DHUHR -->
+<div class="card">
+<h2>☀️ Dhuhr</h2>
+<ul>
+<li><input type="checkbox">Dhuhr prayer</li>
+<li><input type="checkbox">Dhikr</li>
+<li><input type="checkbox">Short rest</li>
+</ul>
+</div>
+
+<!-- ASR -->
+<div class="card">
+<h2>🌤 Asr</h2>
+<ul>
+<li><input type="checkbox">Asr prayer</li>
+<li><input type="checkbox">Family help</li>
+<li><input type="checkbox">Remembrance</li>
+</ul>
+</div>
+
+<!-- MAGHRIB -->
+<div class="card">
+<h2>🌇 Maghrib</h2>
+<ul>
+<li><input type="checkbox">Maghrib prayer</li>
+<li><input type="checkbox">Evening dhikr</li>
+<li><input type="checkbox">Family time</li>
+</ul>
+</div>
+
+<!-- ISHA -->
+<div class="card">
+<h2>🌙 Isha</h2>
+<ul>
+<li><input type="checkbox">Isha prayer</li>
+<li><input type="checkbox">Witr</li>
+<li><input type="checkbox">Reflection</li>
+</ul>
+</div>
+
+<!-- PROPHETS (FIXED SECTION) -->
+<div class="card">
+
+<h2>📖 Stories of the Prophets</h2>
+
+<div class="grid">
+
+<div class="subcard">
+👤 Adam
+<a href="https://www.youtube.com/results?search_query=mufti+menk+adam+story" target="_blank">Mufti Menk</a>
+</div>
+
+<div class="subcard">
+🚢 Nuh
+<a href="https://www.youtube.com/results?search_query=mufti+menk+prophet+nuh" target="_blank">Lecture</a>
+</div>
+
+<div class="subcard">
+🔥 Ibrahim
+<a href="https://www.youtube.com/results?search_query=mufti+menk+ibrahim+story" target="_blank">Mufti Menk</a>
+</div>
+
+<div class="subcard">
+🌟 Yusuf
+<a href="https://www.youtube.com/results?search_query=surah+yusuf+mufti+menk" target="_blank">Surah Yusuf</a>
+</div>
+
+<div class="subcard">
+🪄 Musa
+<a href="https://www.youtube.com/results?search_query=prophet+musa+story" target="_blank">Lecture</a>
+</div>
+
+<div class="subcard">
+🤍 Isa
+<a href="https://www.youtube.com/results?search_query=prophet+isa+story" target="_blank">Watch</a>
+</div>
+
+<div class="subcard">
+🌙 Muhammad ﷺ
+<a href="https://www.youtube.com/results?search_query=seerah+mufti+menk" target="_blank">Seerah</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+<h2>📖 Ayah of the Day</h2>
+<p>
+“Indeed, with hardship comes ease.”
+<br>
+<b>— Surah Ash-Sharh 94:6</b>
+</p>
+</div>
+
+<!-- GOALS -->
+<div class="card">
+<h2>🌸 Today’s Focus</h2>
+
+<ul>
+<li><input class="check" type="checkbox">5 Prayers on time</li>
+<li><input class="check" type="checkbox">1 page Quran minimum</li>
+<li><input class="check" type="checkbox">Say Astaghfirullah 100×</li>
+<li><input class="check" type="checkbox">Good manners with parents</li>
+</ul>
+
+<div style="margin-top:15px;padding:12px;background:rgba(255,255,255,0.06);border-radius:15px;">
+🕌 <b>Reminder:</b> “The best deed is prayer on time.” (Bukhari)
+</div>
+</div>
+
+<!-- NOTES -->
+<div class="card">
+<h2>🤍 Reflection & Duas</h2>
+
+<p style="color:#cbd5e1;margin-bottom:10px;">
+Write your duas, sins to avoid, and gratitude here.
+</p>
+
+<textarea placeholder="Example:
+- Forgive me Allah for...
+- I want to improve in...
+- My dua today is..."></textarea>
+
+<div style="margin-top:12px;padding:12px;background:rgba(34,197,94,0.15);border-radius:15px;">
+📿 Tip: End your day with Istighfar (100×)
+</div>
+</div>
+
+<script>
+
+const checks = document.querySelectorAll("input[type='checkbox']");
+const bar = document.querySelector(".progress-bar");
+const note = document.querySelector("textarea");
+
+// load
+checks.forEach((c,i)=>{
+c.checked = localStorage.getItem("c"+i)==="true";
+
+c.onchange = ()=>{
+localStorage.setItem("c"+i,c.checked);
+update();
+}
+});
+
+note.value = localStorage.getItem("note") || "";
+note.oninput = ()=> localStorage.setItem("note",note.value);
+
+// progress
+function update(){
+let total = checks.length;
+let done = 0;
+
+checks.forEach(c=>{ if(c.checked) done++; });
+
+bar.style.width = (done/total)*100 + "%";
+}
+
+update();
+
+// reset
+function resetAll(){
+checks.forEach((c,i)=>{
+c.checked=false;
+localStorage.setItem("c"+i,false);
+});
+update();
+}
+
+</script>
+
+</body>
+</html>
